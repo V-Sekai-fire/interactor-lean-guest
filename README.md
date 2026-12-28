@@ -2,6 +2,10 @@
 
 Build Lean 4 programs as static riscv64 Linux ELF files for godot-sandbox (libriscv) guests.
 
+## What it is for
+
+With it a guest's logic can be written and proved in Lean, and then run in the sandbox.
+
 ## How it works
 
 1. The host Lean toolchain (elan) compiles your Lake project to C (`lake build <Module>:c`).
@@ -48,6 +52,10 @@ List every module of the program. Only `Init` is linked; a program that imports 
 - glibc's static ifunc table (`.iplt`) is outside `.text`. Run `rvlinux` with `-I` (use segments, not `.text`). Check the godot-sandbox loader for the same limit before you load a guest in the engine.
 - `rvlinux` on a macOS host fails `CLOCK_MONOTONIC`, because it compares Linux clock ids with macOS clock ids. Lean's runtime reads that clock at start-up. `patches/libriscv-macos-clock.patch` fixes libriscv.
 - Nothing here calls the godot-sandbox API yet. A Lean guest reaches it through `@[extern]` C functions.
+
+## Status
+
+The `checks` workflow builds the example guest and runs it. This is a build kit, so it releases no ELF.
 
 ## Licence
 
